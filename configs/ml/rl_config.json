@@ -1,0 +1,42 @@
+{
+  "training": {
+    "total_timesteps": 1000000,
+    "checkpoint_freq": 100000,
+    "eval_freq": 10000,
+    "early_stopping_patience": 100,
+    "eval_episodes": 10
+  },
+  "hyperparameters": {
+    "learning_rate": 0.0003,
+    "n_steps": 2048,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.99,
+    "gae_lambda": 0.95,
+    "clip_range": 0.2,
+    "ent_coef": 0.01,
+    "vf_coef": 0.5,
+    "max_grad_norm": 0.5
+  },
+  "environment": {
+    "max_steps": 100,
+    "render_mode": "ansi"
+  },
+  "model": {
+    "save_path": "models",
+    "tensorboard_log": "",
+    "device": "auto"
+  },
+  "risk_predictor": {
+    "n_estimators": 100,
+    "max_depth": 10,
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv": 5
+  },
+  "report": {
+    "output_dir": "docs",
+    "title": "Cyber Attack Simulation Results",
+    "author": "Cyber Attack Simulator"
+  }
+}

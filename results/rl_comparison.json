@@ -1,0 +1,21 @@
+{
+  "rl": {
+    "mean_reward": 42.38383833140135,
+    "std_reward": 1.5719845904154424,
+    "mean_length": 101.0,
+    "time_seconds": 7.657010793685913
+  },
+  "random": {
+    "mean_reward": 14.464826903492213,
+    "std_reward": 4.499630288947982,
+    "mean_length": 15.66,
+    "time_seconds": 0.12493491172790527
+  },
+  "adaptive": {
+    "mean_reward": 27.41466910481453,
+    "std_reward": 1.6378434964026436,
+    "mean_length": 101.0,
+    "time_seconds": 0.9429821968078613
+  },
+  "total_time_seconds": 8.72492790222168
+}

@@ -1,0 +1,84 @@
+{
+  "personalities": [
+    {
+      "name": "security_conscious",
+      "description": "User with high security awareness",
+      "traits": {
+        "openness": 0.6,
+        "conscientiousness": 0.8,
+        "extraversion": 0.5,
+        "agreeableness": 0.6,
+        "neuroticism": 0.3,
+        "security_awareness": 0.9,
+        "risk_tolerance": 0.2,
+        "click_tendency": 0.1,
+        "curiosity": 0.6,
+        "authority_compliance": 0.5
+      }
+    },
+    {
+      "name": "balanced_user",
+      "description": "Average user with balanced traits",
+      "traits": {
+        "openness": 0.5,
+        "conscientiousness": 0.5,
+        "extraversion": 0.5,
+        "agreeableness": 0.5,
+        "neuroticism": 0.5,
+        "security_awareness": 0.5,
+        "risk_tolerance": 0.5,
+        "click_tendency": 0.5,
+        "curiosity": 0.5,
+        "authority_compliance": 0.5
+      }
+    },
+    {
+      "name": "risky_user",
+      "description": "User with high risk tolerance and low security awareness",
+      "traits": {
+        "openness": 0.8,
+        "conscientiousness": 0.3,
+        "extraversion": 0.7,
+        "agreeableness": 0.6,
+        "neuroticism": 0.4,
+        "security_awareness": 0.2,
+        "risk_tolerance": 0.9,
+        "click_tendency": 0.8,
+        "curiosity": 0.9,
+        "authority_compliance": 0.8
+      }
+    },
+    {
+      "name": "curious_employee",
+      "description": "Employee with high curiosity but moderate security awareness",
+      "traits": {
+        "openness": 0.9,
+        "conscientiousness": 0.6,
+        "extraversion": 0.6,
+        "agreeableness": 0.5,
+        "neuroticism": 0.4,
+        "security_awareness": 0.4,
+        "risk_tolerance": 0.6,
+        "click_tendency": 0.6,
+        "curiosity": 0.95,
+        "authority_compliance": 0.4
+      }
+    },
+    {
+      "name": "compliant_employee",
+      "description": "Employee who follows procedures but may be vulnerable to authority-based attacks",
+      "traits": {
+        "openness": 0.4,
+        "conscientiousness": 0.9,
+        "extraversion": 0.4,
+        "agreeableness": 0.7,
+        "neuroticism": 0.5,
+        "security_awareness": 0.6,
+        "risk_tolerance": 0.3,
+        "click_tendency": 0.3,
+        "curiosity": 0.3,
+        "authority_compliance": 0.95
+      }
+    }
+  ]
+}

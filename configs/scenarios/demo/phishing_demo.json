@@ -1,0 +1,55 @@
+{
+  "name": "Phishing Demo Scenario",
+  "description": "Demonstrates a phishing attack campaign targeting user workstations",
+  "network": {
+    "nodes": [
+      {"hostname": "internet", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-dmz", "ip_address": "10.0.1.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "mail-server", "ip_address": "10.0.1.10", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-1111", "cvss_score": 5.5, "patched": false}]},
+      {"hostname": "web-server", "ip_address": "10.0.1.11", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-internal", "ip_address": "10.0.2.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "dc", "ip_address": "10.0.2.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-2222", "cvss_score": 7.8, "patched": false}]},
+      {"hostname": "file-server", "ip_address": "10.0.2.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "db-server", "ip_address": "10.0.2.12", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-3333", "cvss_score": 8.0, "patched": false}]},
+      {"hostname": "ws-admin", "ip_address": "10.0.3.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-4444", "cvss_score": 9.1, "patched": false}], "critical": true},
+      {"hostname": "ws-user1", "ip_address": "10.0.3.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-5555", "cvss_score": 6.5, "patched": true}]},
+      {"hostname": "ws-user2", "ip_address": "10.0.3.12", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-user3", "ip_address": "10.0.3.13", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []}
+    ],
+    "edges": [
+      {"source": "internet", "destination": "fw-dmz"},
+      {"source": "fw-dmz", "destination": "mail-server"},
+      {"source": "fw-dmz", "destination": "web-server"},
+      {"source": "mail-server", "destination": "fw-internal"},
+      {"source": "web-server", "destination": "fw-internal"},
+      {"source": "fw-internal", "destination": "dc"},
+      {"source": "fw-internal", "destination": "file-server"},
+      {"source": "fw-internal", "destination": "db-server"},
+      {"source": "dc", "destination": "ws-admin"},
+      {"source": "dc", "destination": "ws-user1"},
+      {"source": "dc", "destination": "ws-user2"},
+      {"source": "dc", "destination": "ws-user3"},
+      {"source": "ws-user1", "destination": "file-server"},
+      {"source": "ws-user2", "destination": "file-server"},
+      {"source": "ws-user3", "destination": "db-server"}
+    ]
+  },
+  "attacker": {
+    "type": "phishing",
+    "initial_compromise": "ws-user1",
+    "target": "db-server"
+  },
+  "engine_config": {
+    "enable_human_factor": true,
+    "human_factor_config": {
+      "phishing_susceptibility": 0.7,
+      "password_complexity": 0.5
+    }
+  },
+  "demo_config": {
+    "runs": 100,
+    "seed": 42,
+    "show_animation": true,
+    "expected_outcome": "Attacker gains initial access via phishing, then moves laterally to compromise database"
+  }
+}

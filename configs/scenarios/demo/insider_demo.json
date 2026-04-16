@@ -1,0 +1,58 @@
+{
+  "name": "Insider Threat Demo Scenario",
+  "description": "Malicious insider threat scenario with privileged access abuse",
+  "network": {
+    "nodes": [
+      {"hostname": "internet", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-dmz", "ip_address": "10.0.1.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "web-server", "ip_address": "10.0.1.10", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-internal", "ip_address": "10.0.2.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "dc", "ip_address": "10.0.2.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "file-server", "ip_address": "10.0.2.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-6666", "cvss_score": 7.0, "patched": false}], "critical": true},
+      {"hostname": "db-server", "ip_address": "10.0.2.12", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-7777", "cvss_score": 8.5, "patched": false}], "critical": true},
+      {"hostname": "app-server", "ip_address": "10.0.2.13", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-insider", "ip_address": "10.0.3.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-colleague1", "ip_address": "10.0.3.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-colleague2", "ip_address": "10.0.3.12", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []}
+    ],
+    "edges": [
+      {"source": "internet", "destination": "fw-dmz"},
+      {"source": "fw-dmz", "destination": "web-server"},
+      {"source": "web-server", "destination": "fw-internal"},
+      {"source": "fw-internal", "destination": "dc"},
+      {"source": "fw-internal", "destination": "file-server"},
+      {"source": "fw-internal", "destination": "db-server"},
+      {"source": "fw-internal", "destination": "app-server"},
+      {"source": "dc", "destination": "ws-insider"},
+      {"source": "dc", "destination": "ws-colleague1"},
+      {"source": "dc", "destination": "ws-colleague2"},
+      {"source": "ws-insider", "destination": "file-server"},
+      {"source": "ws-insider", "destination": "db-server"},
+      {"source": "ws-colleague1", "destination": "file-server"},
+      {"source": "ws-colleague2", "destination": "app-server"}
+    ]
+  },
+  "attacker": {
+    "type": "insider",
+    "skill_level": 0.8,
+    "resources": 0.7,
+    "initial_compromise": "ws-insider",
+    "target": "file-server",
+    "insider_profile": {
+      "motive": "financial",
+      "access_level": "privileged",
+      "years_employed": 5
+    }
+  },
+  "engine_config": {
+    "enable_human_factor": false,
+    "detection_sensitivity": 0.5,
+    "privilege_escalation_rate": 0.8
+  },
+  "demo_config": {
+    "runs": 100,
+    "seed": 456,
+    "show_animation": true,
+    "expected_outcome": "Insider uses legitimate credentials to access and exfiltrate sensitive files"
+  }
+}

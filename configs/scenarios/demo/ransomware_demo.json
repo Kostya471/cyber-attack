@@ -1,0 +1,62 @@
+{
+  "name": "Ransomware Demo Scenario",
+  "description": "Ransomware attack scenario with encryption and ransom demands",
+  "network": {
+    "nodes": [
+      {"hostname": "internet", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-edge", "ip_address": "10.0.1.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "proxy-server", "ip_address": "10.0.1.10", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-8888", "cvss_score": 6.2, "patched": false}]},
+      {"hostname": "fw-internal", "ip_address": "10.0.2.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "dc", "ip_address": "10.0.2.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-9999", "cvss_score": 7.3, "patched": false}]},
+      {"hostname": "file-server", "ip_address": "10.0.2.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-aaaa", "cvss_score": 8.8, "patched": false}], "critical": true},
+      {"hostname": "backup-server", "ip_address": "10.0.2.12", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-bbbb", "cvss_score": 7.9, "patched": false}], "critical": true},
+      {"hostname": "ws-victim1", "ip_address": "10.0.3.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-cccc", "cvss_score": 5.4, "patched": true}]},
+      {"hostname": "ws-victim2", "ip_address": "10.0.3.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-victim3", "ip_address": "10.0.3.12", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-admin", "ip_address": "10.0.3.13", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-dddd", "cvss_score": 8.2, "patched": false}]}
+    ],
+    "edges": [
+      {"source": "internet", "destination": "fw-edge"},
+      {"source": "fw-edge", "destination": "proxy-server"},
+      {"source": "proxy-server", "destination": "fw-internal"},
+      {"source": "fw-internal", "destination": "dc"},
+      {"source": "fw-internal", "destination": "file-server"},
+      {"source": "fw-internal", "destination": "backup-server"},
+      {"source": "dc", "destination": "ws-victim1"},
+      {"source": "dc", "destination": "ws-victim2"},
+      {"source": "dc", "destination": "ws-victim3"},
+      {"source": "dc", "destination": "ws-admin"},
+      {"source": "ws-victim1", "destination": "file-server"},
+      {"source": "ws-victim2", "destination": "file-server"},
+      {"source": "ws-victim3", "destination": "backup-server"},
+      {"source": "ws-admin", "destination": "backup-server"},
+      {"source": "ws-admin", "destination": "file-server"}
+    ]
+  },
+  "attacker": {
+    "type": "ransomware",
+    "skill_level": 0.6,
+    "resources": 0.5,
+    "initial_compromise": "ws-victim1",
+    "target": "file-server",
+    "ransomware_config": {
+      "encryption_speed": 0.9,
+      "spread_lateral": true,
+      "target_backups": true
+    }
+  },
+  "engine_config": {
+    "enable_human_factor": true,
+    "human_factor_config": {
+      "phishing_susceptibility": 0.4,
+      "patch_compliance": 0.3
+    },
+    "detection_sensitivity": 0.4
+  },
+  "demo_config": {
+    "runs": 100,
+    "seed": 789,
+    "show_animation": true,
+    "expected_outcome": "Ransomware encrypts file server and attempts to spread to backup systems"
+  }
+}

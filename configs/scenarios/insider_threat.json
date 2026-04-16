@@ -1,0 +1,94 @@
+{
+  "name": "insider_threat",
+  "description": "Simulated insider threat scenario",
+  "default_network": false,
+  "network": {
+    "nodes": [
+      {"hostname": "internet", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-dmz", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "web-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "mail-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-internal", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "db-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "app-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "file-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "dc", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-1", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-2", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []}
+    ],
+    "edges": [
+      {"source": "internet", "target": "fw-dmz"},
+      {"source": "fw-dmz", "target": "web-server"},
+      {"source": "fw-dmz", "target": "mail-server"},
+      {"source": "web-server", "target": "fw-internal"},
+      {"source": "mail-server", "target": "fw-internal"},
+      {"source": "fw-internal", "target": "db-server"},
+      {"source": "fw-internal", "target": "app-server"},
+      {"source": "fw-internal", "target": "file-server"},
+      {"source": "fw-internal", "target": "dc"},
+      {"source": "dc", "target": "ws-1"},
+      {"source": "dc", "target": "ws-2"},
+      {"source": "ws-1", "target": "app-server"},
+      {"source": "ws-2", "target": "file-server"}
+    ]
+  },
+  "motivation_types": [
+    {
+      "type": "financial",
+      "description": "Financial motivation (e.g., debt, greed)",
+      "base_probability": 0.3,
+      "context_modifiers": {
+        "recent_layoffs": 0.15,
+        "financial_difficulty": 0.2
+      }
+    },
+    {
+      "type": "revenge",
+      "description": "Revenge motivation (e.g., grievance, termination)",
+      "base_probability": 0.35,
+      "context_modifiers": {
+        "project_failure": 0.1,
+        "promotion_denied": 0.15,
+        "negative_review": 0.1
+      }
+    },
+    {
+      "type": "ideology",
+      "description": "Ideological motivation (e.g., political, activist)",
+      "base_probability": 0.2,
+      "context_modifiers": {}
+    },
+    {
+      "type": "coercion",
+      "description": "Coercion motivation (e.g., blackmail, threats)",
+      "base_probability": 0.25,
+      "context_modifiers": {}
+    }
+  ],
+  "attack_types": [
+    {
+      "name": "data_exfiltration",
+      "detection_factors": {
+        "baseline_deviation": 0.5,
+        "data_volume_impact": 0.3,
+        "time_anomaly_impact": 0.2,
+        "dlp_trigger_impact": 0.2
+      }
+    },
+    {
+      "name": "privilege_abuse",
+      "detection_factors": {
+        "baseline_deviation": 0.6,
+        "data_volume_impact": 0.3,
+        "time_anomaly_impact": 0.3,
+        "dlp_trigger_impact": 0.1
+      }
+    }
+  ],
+  "metrics": {
+    "insider_success_rate": 0.65,
+    "insider_detection_rate": 0.35,
+    "external_success_rate": 0.30,
+    "external_detection_rate": 0.70
+  }
+}

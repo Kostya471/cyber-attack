@@ -1,0 +1,62 @@
+{
+  "name": "APT Demo Scenario",
+  "description": "Advanced Persistent Threat scenario with sophisticated attacker techniques",
+  "network": {
+    "nodes": [
+      {"hostname": "internet", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-dmz", "ip_address": "10.0.1.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "web-server", "ip_address": "10.0.1.10", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-1234", "cvss_score": 7.5, "patched": false}]},
+      {"hostname": "mail-server", "ip_address": "10.0.1.11", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-2345", "cvss_score": 6.1, "patched": true}]},
+      {"hostname": "dns-server", "ip_address": "10.0.1.12", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "fw-internal", "ip_address": "10.0.2.1", "operating_system": "Linux", "security_controls": ["firewall"], "vulnerabilities": []},
+      {"hostname": "dc-primary", "ip_address": "10.0.2.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-3456", "cvss_score": 8.1, "patched": false}], "critical": true},
+      {"hostname": "dc-backup", "ip_address": "10.0.2.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "app-server", "ip_address": "10.0.2.12", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "db-server", "ip_address": "10.0.2.13", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-4567", "cvss_score": 9.0, "patched": false}]},
+      {"hostname": "file-server", "ip_address": "10.0.2.14", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "backup-server", "ip_address": "10.0.2.15", "operating_system": "Linux", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-5678", "cvss_score": 7.2, "patched": false}], "critical": true},
+      {"hostname": "ws-hr", "ip_address": "10.0.3.10", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-6789", "cvss_score": 5.8, "patched": true}]},
+      {"hostname": "ws-dev", "ip_address": "10.0.3.11", "operating_system": "Windows", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-exec", "ip_address": "10.0.3.12", "operating_system": "Windows", "security_controls": [], "vulnerabilities": [{"cve_id": "CVE-2023-7890", "cvss_score": 8.5, "patched": false}], "critical": true}
+    ],
+    "edges": [
+      {"source": "internet", "destination": "fw-dmz"},
+      {"source": "fw-dmz", "destination": "web-server"},
+      {"source": "fw-dmz", "destination": "mail-server"},
+      {"source": "fw-dmz", "destination": "dns-server"},
+      {"source": "web-server", "destination": "fw-internal"},
+      {"source": "mail-server", "destination": "fw-internal"},
+      {"source": "fw-internal", "destination": "dc-primary"},
+      {"source": "fw-internal", "destination": "dc-backup"},
+      {"source": "fw-internal", "destination": "app-server"},
+      {"source": "fw-internal", "destination": "db-server"},
+      {"source": "fw-internal", "destination": "file-server"},
+      {"source": "fw-internal", "destination": "backup-server"},
+      {"source": "dc-primary", "destination": "ws-hr"},
+      {"source": "dc-primary", "destination": "ws-dev"},
+      {"source": "dc-primary", "destination": "ws-exec"},
+      {"source": "ws-hr", "destination": "file-server"},
+      {"source": "ws-dev", "destination": "app-server"},
+      {"source": "ws-exec", "destination": "file-server"},
+      {"source": "ws-exec", "destination": "backup-server"}
+    ]
+  },
+  "attacker": {
+    "type": "apt",
+    "skill_level": 0.95,
+    "resources": 0.9,
+    "initial_compromise": "web-server",
+    "target": "backup-server"
+  },
+  "engine_config": {
+    "enable_human_factor": false,
+    "enable_rl_agent": true,
+    "detection_sensitivity": 0.3
+  },
+  "demo_config": {
+    "runs": 100,
+    "seed": 123,
+    "show_animation": true,
+    "expected_outcome": "APT maintains persistence, evades detection, and exfiltrates data from backup server"
+  }
+}

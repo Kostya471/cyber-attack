@@ -1,0 +1,32 @@
+{
+  "profile_id": "novice_001",
+  "name": "Novice Attacker",
+  "skill": "novice",
+  "skill_level": "novice",
+  "stealth": 0.3,
+  "learning_rate": 0.2,
+  "exploration": 0.3,
+  "available_techniques": [
+    "T1595",
+    "T1589",
+    "T1590",
+    "T1566",
+    "T1190",
+    "T1133",
+    "T1059",
+    "T1204",
+    "T1547",
+    "T1078",
+    "T1110",
+    "T1087",
+    "T1021",
+    "T1041"
+  ],
+  "weights": {
+    "success": 0.5,
+    "stealth": 0.2,
+    "target_priority": 0.2,
+    "learning": 0.1
+  },
+  "target_priorities": {}
+}

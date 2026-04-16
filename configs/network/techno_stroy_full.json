@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "hostname": "gateway",
+      "ip_address": "10.0.0.1",
+      "operating_system": "Linux",
+      "security_controls": ["firewall", "ids"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "dmz-web-01",
+      "ip_address": "10.0.1.10",
+      "operating_system": "Linux",
+      "security_controls": ["waf", "logging"],
+      "vulnerabilities": [
+        {"cve_id": "CVE-2023-1234", "cvss_score": 5.8, "patched": false}
+      ]
+    },
+    {
+      "hostname": "dmz-web-02",
+      "ip_address": "10.0.1.11",
+      "operating_system": "Linux",
+      "security_controls": ["waf", "logging"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "dmz-mail-01",
+      "ip_address": "10.0.1.20",
+      "operating_system": "Linux",
+      "security_controls": ["spam_filter", "logging"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "dmz-dns-01",
+      "ip_address": "10.0.1.30",
+      "operating_system": "Linux",
+      "security_controls": ["dns_filtering"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "fw-dmz-int",
+      "ip_address": "10.0.1.254",
+      "operating_system": "Linux",
+      "security_controls": ["firewall"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-01",
+      "ip_address": "10.0.10.10",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": [
+        {"cve_id": "CVE-2023-5678", "cvss_score": 7.2, "patched": false}
+      ]
+    },
+    {
+      "hostname": "ws-user-02",
+      "ip_address": "10.0.10.11",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-03",
+      "ip_address": "10.0.10.12",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-04",
+      "ip_address": "10.0.10.13",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-05",
+      "ip_address": "10.0.10.14",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-06",
+      "ip_address": "10.0.10.15",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-07",
+      "ip_address": "10.0.10.16",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-user-08",
+      "ip_address": "10.0.10.17",
+      "operating_system": "Windows",
+      "security_controls": ["edr", "av"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ws-dev-01",
+      "ip_address": "10.0.20.10",
+      "operating_system": "Linux",
+      "security_controls": ["container_scan"],
+      "vulnerabilities": [
+        {"cve_id": "CVE-2023-9012", "cvss_score": 8.5, "patched": false}
+      ]
+    },
+    {
+      "hostname": "ws-dev-02",
+      "ip_address": "10.0.20.11",
+      "operating_system": "Linux",
+      "security_controls": ["container_scan"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "file-server-01",
+      "ip_address": "10.0.30.10",
+      "operating_system": "Linux",
+      "security_controls": ["file_integrity", "backup"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "file-server-02",
+      "ip_address": "10.0.30.11",
+      "operating_system": "Linux",
+      "security_controls": ["file_integrity", "backup"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "database-primary",
+      "ip_address": "10.0.40.10",
+      "operating_system": "Linux",
+      "security_controls": ["encryption", "audit"],
+      "vulnerabilities": [
+        {"cve_id": "CVE-2023-3456", "cvss_score": 9.1, "patched": false}
+      ]
+    },
+    {
+      "hostname": "database-replica",
+      "ip_address": "10.0.40.11",
+      "operating_system": "Linux",
+      "security_controls": ["encryption", "audit"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "ad-controller",
+      "ip_address": "10.0.50.10",
+      "operating_system": "Windows",
+      "security_controls": ["mfa", "audit", "patches"],
+      "vulnerabilities": [
+        {"cve_id": "CVE-2023-7890", "cvss_score": 8.8, "patched": false}
+      ]
+    },
+    {
+      "hostname": "ad-backup",
+      "ip_address": "10.0.50.11",
+      "operating_system": "Windows",
+      "security_controls": ["mfa", "audit"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "app-server-01",
+      "ip_address": "10.0.60.10",
+      "operating_system": "Linux",
+      "security_controls": ["waf", "logging", "tls"],
+      "vulnerabilities": []
+    },
+    {
+      "hostname": "app-server-02",
+      "ip_address": "10.0.60.11",
+      "operating_system": "Linux",
+      "security_controls": ["waf", "logging", "tls"],
+      "vulnerabilities": []
+    }
+  ],
+  "edges": [
+    {"source": "gateway", "destination": "dmz-web-01"},
+    {"source": "gateway", "destination": "dmz-web-02"},
+    {"source": "gateway", "destination": "dmz-mail-01"},
+    {"source": "gateway", "destination": "dmz-dns-01"},
+    {"source": "dmz-web-01", "destination": "fw-dmz-int"},
+    {"source": "dmz-web-02", "destination": "fw-dmz-int"},
+    {"source": "dmz-mail-01", "destination": "fw-dmz-int"},
+    {"source": "dmz-dns-01", "destination": "fw-dmz-int"},
+    {"source": "fw-dmz-int", "destination": "ws-user-01"},
+    {"source": "fw-dmz-int", "destination": "ws-user-02"},
+    {"source": "fw-dmz-int", "destination": "ws-user-03"},
+    {"source": "fw-dmz-int", "destination": "ws-user-04"},
+    {"source": "fw-dmz-int", "destination": "ws-user-05"},
+    {"source": "fw-dmz-int", "destination": "ws-user-06"},
+    {"source": "fw-dmz-int", "destination": "ws-user-07"},
+    {"source": "fw-dmz-int", "destination": "ws-user-08"},
+    {"source": "fw-dmz-int", "destination": "ws-dev-01"},
+    {"source": "fw-dmz-int", "destination": "ws-dev-02"},
+    {"source": "fw-dmz-int", "destination": "file-server-01"},
+    {"source": "fw-dmz-int", "destination": "file-server-02"},
+    {"source": "fw-dmz-int", "destination": "database-primary"},
+    {"source": "fw-dmz-int", "destination": "database-replica"},
+    {"source": "fw-dmz-int", "destination": "ad-controller"},
+    {"source": "fw-dmz-int", "destination": "ad-backup"},
+    {"source": "fw-dmz-int", "destination": "app-server-01"},
+    {"source": "fw-dmz-int", "destination": "app-server-02"},
+    {"source": "ws-user-01", "destination": "file-server-01"},
+    {"source": "ws-user-02", "destination": "file-server-01"},
+    {"source": "ws-user-03", "destination": "file-server-02"},
+    {"source": "ws-user-04", "destination": "file-server-02"},
+    {"source": "ws-user-05", "destination": "database-primary"},
+    {"source": "ws-user-06", "destination": "database-primary"},
+    {"source": "ws-user-07", "destination": "ad-controller"},
+    {"source": "ws-user-08", "destination": "ad-controller"},
+    {"source": "ws-dev-01", "destination": "app-server-01"},
+    {"source": "ws-dev-02", "destination": "app-server-02"},
+    {"source": "file-server-01", "destination": "database-primary"},
+    {"source": "file-server-02", "destination": "database-primary"},
+    {"source": "app-server-01", "destination": "database-primary"},
+    {"source": "app-server-02", "destination": "database-primary"},
+    {"source": "ad-controller", "destination": "database-primary"},
+    {"source": "ad-controller", "destination": "ad-backup"}
+  ]
+}

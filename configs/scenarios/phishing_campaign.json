@@ -1,0 +1,101 @@
+{
+  "name": "phishing_campaign",
+  "description": "Simulated phishing campaign scenario",
+  "default_network": false,
+  "network": {
+    "nodes": [
+      {"hostname": "internet", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "mail-gateway", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "mail-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-user-01", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-user-02", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "ws-user-03", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "file-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "db-server", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "dc", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "workstation", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "workstation", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []},
+      {"hostname": "workstation", "ip_address": "0.0.0.0", "operating_system": "Linux", "security_controls": [], "vulnerabilities": []}
+    ],
+    "edges": [
+      {"source": "internet", "target": "mail-gateway"},
+      {"source": "mail-gateway", "target": "mail-server"},
+      {"source": "mail-server", "target": "ws-user-01"},
+      {"source": "mail-server", "target": "ws-user-02"},
+      {"source": "mail-server", "target": "ws-user-03"},
+      {"source": "ws-user-01", "target": "file-server"},
+      {"source": "ws-user-02", "target": "db-server"},
+      {"source": "ws-user-03", "target": "dc"},
+      {"source": "file-server", "target": "db-server"},
+      {"source": "db-server", "target": "dc"}
+    ]
+  },
+  "email_templates": [
+    {
+      "name": "urgent_password_reset",
+      "sophistication": 0.6,
+      "sender_credibility": 0.5,
+      "urgency": 0.9,
+      "relevance": 0.7
+    },
+    {
+      "name": "fake_invoice",
+      "sophistication": 0.7,
+      "sender_credibility": 0.6,
+      "urgency": 0.7,
+      "relevance": 0.5
+    },
+    {
+      "name": "ceo_fraud",
+      "sophistication": 0.8,
+      "sender_credibility": 0.9,
+      "urgency": 0.8,
+      "relevance": 0.6
+    },
+    {
+      "name": "package_delivery",
+      "sophistication": 0.5,
+      "sender_credibility": 0.4,
+      "urgency": 0.6,
+      "relevance": 0.8
+    },
+    {
+      "name": "security_alert",
+      "sophistication": 0.85,
+      "sender_credibility": 0.8,
+      "urgency": 0.95,
+      "relevance": 0.7
+    }
+  ],
+  "target_contexts": [
+    {
+      "name": "normal",
+      "recent_incident": false,
+      "deadline_pressure": false,
+      "hour": 10
+    },
+    {
+      "name": "post_incident",
+      "recent_incident": true,
+      "deadline_pressure": false,
+      "hour": 10
+    },
+    {
+      "name": "deadline_day",
+      "recent_incident": false,
+      "deadline_pressure": true,
+      "hour": 15
+    },
+    {
+      "name": "end_of_day",
+      "recent_incident": false,
+      "deadline_pressure": false,
+      "hour": 17
+    }
+  ],
+  "metrics": {
+    "high_awareness_click_rate": 0.05,
+    "medium_awareness_click_rate": 0.15,
+    "low_awareness_click_rate": 0.35
+  }
+}

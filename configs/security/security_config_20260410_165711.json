@@ -1,0 +1,35 @@
+{
+  "configs": {
+    "dmz-web-01": {
+      "detection_probability": 0.5,
+      "exploitation_difficulty": 0.5,
+      "security_effectiveness": 1,
+      "patch_status": "not_patched"
+    },
+    "dmz-web-02": {
+      "detection_probability": 0.5,
+      "exploitation_difficulty": 0.5,
+      "security_effectiveness": 1,
+      "patch_status": "not_patched"
+    },
+    "dmz-mail-01": {
+      "detection_probability": 0.5,
+      "exploitation_difficulty": 0.5,
+      "security_effectiveness": 1,
+      "patch_status": "not_patched"
+    },
+    "ws-user-02": {
+      "detection_probability": 0.5,
+      "exploitation_difficulty": 0.5,
+      "security_effectiveness": 1,
+      "patch_status": "not_patched"
+    },
+    "database-primary": {
+      "detection_probability": 0.5,
+      "exploitation_difficulty": 0.5,
+      "security_effectiveness": 1,
+      "patch_status": "not_patched"
+    }
+  },
+  "saved_at": "2026-04-10T16:57:11.624917"
+}

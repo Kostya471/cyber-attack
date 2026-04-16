@@ -1,0 +1,5 @@
+=== TEST RESULTS ===
+Figure data traces: 2
+Frame count: 3
+Frame 0 traces: 2
+Frame structure valid: True
